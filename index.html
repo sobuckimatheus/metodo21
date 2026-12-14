@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de continuar</title>
+<meta name="claude:search" content="Página de oferta pós-compra toda em preto, com uma faixa vermelha no topo, um aviso em destaque e um vídeo de vendas no centro. O botão de compra aparece só ao final do vídeo. Também chamada de página de upsell, OTO ou oferta única.">
+<meta name="robots" content="noindex, nofollow">
+<!-- Pixel do Meta / Google Tag Manager: cole aqui -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&amp;display=swap">
+<style>
+:root{color-scheme:dark;--red:#D7141E;--go:#2BE07F;--goi:#0B2E1E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#D9D9D9;font:18px/1.6 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.gate{display:none}.open .gate{display:block;animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:var(--red);color:#fff;text-align:center;padding:11px 16px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.bar i{display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:#fff;vertical-align:1px;animation:pulse 1.4s ease-in-out infinite}
+</style>
+<div class="bar" role="note"><i aria-hidden="true"></i>Você nunca mais verá esse vídeo | conteúdo secreto</div>
+
+<style>
+main{width:min(100% - 32px,900px);margin:0 auto;padding:40px 0 72px;text-align:center}
+h1{margin:0;color:#fff;font-size:clamp(30px,6.4vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.lead{margin:18px auto 0;max-width:680px;font-size:clamp(17px,2.4vw,21px);line-height:1.55}
+.lead b{color:#fff}
+.player{position:relative;margin:32px auto 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0d0d0d;box-shadow:0 0 0 1px #262626,0 30px 80px -30px rgba(215,20,30,.35)}
+.player>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+.unmute{z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font:inherit;padding:0}
+.unmute span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 26px;border-radius:14px;background:var(--red);box-shadow:0 14px 40px -10px rgba(215,20,30,.7)}
+.unmute b{font-size:clamp(15px,2.6vw,19px);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.unmute small{font-size:14px;opacity:.9}
+.msg{display:grid;place-items:center;padding:24px;background:#0d0d0d;color:#bdbdbd;font-size:15px;line-height:1.5}
+.msg button{margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #555;background:none;color:#fff;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.gate{margin-top:32px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:14px 34px;border-radius:999px;background:var(--go);color:var(--goi);text-decoration:none;font-weight:800;font-size:17px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(43,224,127,.4),0 16px 44px -12px rgba(43,224,127,.75);transition:transform .3s}
+.cta:hover{transform:translateY(-2px)}
+.cta:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:600px){main{padding-top:30px}.player{margin-inline:-8px;border-radius:10px}}
+</style>
+<main>
+<h1><span>ESPERE!</span> Antes de continuar…</h1>
+<p class="lead">Você já adquiriu a <b>Oração Profética do Futuro Marido</b>. Mas existe algo que você precisa compreender antes de seguir nessa direção.</p>
+<div class="player" id="player"><div id="yt"></div></div>
+<div class="gate"><a class="cta" href="#" data-cta>Quero começar meus 21 dias <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2E1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+</main>
+
+<script>
+{
+  // ===== Configuração =====
+  const CONFIG = {
+    videoId: 'fBsfozAlvhg',
+    // Minuto em que a oferta é apresentada no vídeo (ex.: '18:40').
+    // Vazio = o botão aparece só quando o vídeo termina.
+    revelarBotaoEm: '',
+    linkCheckout: 'https://pay.cakto.com.br/34wmnsp_1462974',
+  };
+  // ========================
+
+  const root = document.documentElement, KEY = 'm21_oto_cta';
+  const box = document.getElementById('player');
+  const toSec = v => v ? String(v).split(':').map(Number).reduce((a, b) => a * 60 + b, 0) : null;
+  const revealAt = toSec(CONFIG.revelarBotaoEm);
+  for (const a of document.querySelectorAll('[data-cta]')) a.href = CONFIG.linkCheckout;
+
+  let shown = false, timer = null;
+  const reveal = (keep = true) => {
+    if (shown) return;
+    shown = true;
+    root.classList.add('open');
+    if (keep) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  };
+  try { if (localStorage.getItem(KEY) === '1') reveal(); } catch (e) {}
+
+  const watch = p => {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      try {
+        if (p.isMuted()) return;
+        const t = p.getCurrentTime(), d = p.getDuration();
+        if (revealAt != null ? t >= revealAt : (d && t >= d - 3)) reveal();
+      } catch (e) {}
+    }, 1000);
+  };
+
+  const preview = () => {
+    const m = document.createElement('div');
+    m.className = 'msg';
+    m.innerHTML = '<div><p style="margin:0">Pré-visualização: o YouTube não abre aqui dentro do Claude.<br>Com a página no seu domínio, o vídeo toca neste espaço.</p><button type="button">Ver como o botão aparece</button></div>';
+    m.querySelector('button').addEventListener('click', () => reveal(false));
+    box.replaceChildren(m);
+  };
+
+  const plain = () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + CONFIG.videoId + '?rel=0&playsinline=1&modestbranding=1';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.title = 'Vídeo';
+    box.replaceChildren(f);
+  };
+
+  const start = () => {
+    const p = new YT.Player('yt', {
+      videoId: CONFIG.videoId,
+      host: 'https://www.youtube-nocookie.com',
+      playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, fs: 0 },
+      events: {
+        onReady: e => { e.target.mute(); e.target.playVideo(); },
+        onStateChange: e => {
+          if (e.data === 1) watch(e.target); else clearInterval(timer);
+          if (e.data === 0 && !e.target.isMuted()) reveal();
+        },
+      },
+    });
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'unmute';
+    b.setAttribute('aria-label', 'Ativar o som e assistir do início');
+    b.innerHTML = '<span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><b>Seu vídeo já começou</b><small>Clique para ouvir</small></span>';
+    b.addEventListener('click', () => {
+      try { p.unMute(); p.setVolume(100); p.seekTo(0, true); p.playVideo(); } catch (e) {}
+      b.remove();
+    });
+    box.appendChild(b);
+  };
+
+  window.onYouTubeIframeAPIReady = start;
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => (window.top !== window ? preview() : plain());
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
